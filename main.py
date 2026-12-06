@@ -46,6 +46,9 @@ def png_dimensions(data):
             saw_idat = True
         elif ctype == b"IEND":
             saw_iend = True
+            if end != len(data):
+                # Trailing bytes after IEND: not a whole PNG.
+                return None
             return (width, height) if saw_idat and width else None
         pos = end
     return None
